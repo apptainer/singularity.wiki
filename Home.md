@@ -1,4 +1,4 @@
-Just try creating the wiki page, you can delete the content if you consider it is reasonable.
+Just try creating the wiki page, you can delete the content if you consider it is not reasonable.
 --------------------------------------------------------------------------------------------------------------------------
 
 Try mpich using Singularity:
