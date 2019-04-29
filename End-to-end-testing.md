@@ -8,6 +8,32 @@ End-to-end tests and support code is found in the [e2e directory](https://github
 
 ## Common patterns
 
+## Environment set up
+
+The main test harness sets up some environment variables so that tests can access common values:
+
+- E2E_CMD_PATH: path to singularity's binary
+- E2E_RUN_DISABLED: run disabled tests
+- E2E_IMAGE_PATH: path to test image
+- E2E_TEST_DIR: path to temporary test directory
+
+In order to make it easy to access these values, include a call like the following near the top of the test:
+
+```
+	e2e.LoadEnv(t, &testenv)
+```
+
+where `testenv` has been declared like this:
+
+```
+var testenv struct {
+	CmdPath     string `split_words:"true"`
+	ImagePath   string `split_words:"true"`
+	RunDisabled bool   `split_words:"true",default:"false"`
+	TestDir     string `split_words:"true"`
+}
+```
+
 ## Libraries
 
 You can use any package from the standard library, including [testing](https://godoc.org/testing) and [iotest](https://godoc.org/testing/iotest). Singularity already imports [gotest.tools](https://godoc.org/gotest.tools), too, so subpackages like golden, env and fs are also available.
