@@ -8,6 +8,8 @@ End-to-end tests and support code is found in the [e2e directory](https://github
 
 ## Common patterns
 
+- TBD: Temporary file/directory creation and clean up?
+
 ## Environment set up
 
 The main test harness sets up some environment variables so that tests can access common values:
