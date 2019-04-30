@@ -43,6 +43,16 @@ The [list of open file descriptors is saved](https://github.com/sylabs/singulari
 
 Stage 1 is responsible for singularity configuration file parsing, handle user input, read capabilities, check what namespaces is required.
 
+If the binary is setuid, [root privileges are restored](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L968) and prepare stage 1
+
+## Return to master
+
+# Stage preparation
+
+Stage preparation is the same for all the stages, it only changes as a function of the current configuration.
+
+TBD
+
 # Configuration
 
 The configuration structure consists of:
