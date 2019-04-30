@@ -60,6 +60,9 @@ The master thread check the exit status of the stage 1 process. [If it's non-zer
     - [Wait for child](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1033)
     - [Exit with same status as child](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1036)
 
+[Yield CPU](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1041)
+> What is this and why is it necessary?
+
 # Stage preparation
 
 Stage preparation is the same for all the stages, it only changes as a function of the current configuration.
