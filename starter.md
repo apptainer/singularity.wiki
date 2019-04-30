@@ -37,7 +37,11 @@ The [list of open file descriptors is saved](https://github.com/sylabs/singulari
 
 [SIGCHLD is blocked](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L948).
 
+[Stage 1 thread is launched](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L961) sharing open files and filesystem with the main thread.
+
 ## Stage 1
+
+Stage 1 is responsible for singularity configuration file parsing, handle user input, read capabilities, check what namespaces is required.
 
 # Configuration
 
