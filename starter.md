@@ -31,6 +31,8 @@ If the program is running as root or setuid, it tries to [mount an overlay](http
 
 Each of stdin, stdout and stderr is [pointed to /dev/null _if they are closed_](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L942). This is done because some programs do not work properly if file descriptors 0, 1 and 2 are closed at start up.
 
+The [list of open file descriptors is saved](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L942).
+
 # Configuration
 
 The configuration structure consists of:
