@@ -27,6 +27,8 @@ If the program is running as root or setuid, it tries to [mount an overlay](http
 
 [Environment is cleared](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L927).
 
+[Configuration is read](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L937).
+
 # Configuration
 
 The configuration structure consists of:
