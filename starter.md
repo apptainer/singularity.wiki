@@ -29,7 +29,7 @@ If the program is running as root or setuid, it tries to [mount an overlay](http
 
 [Configuration is read](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L937) and the configuration file descriptor is closed.
 
-Each of stdin, stdout and stderr is [pointed to /dev/null _if closed_](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L942).
+Each of stdin, stdout and stderr is [pointed to /dev/null _if they are closed_](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L942). This is done because some programs do not work properly if file descriptors 0, 1 and 2 are closed at start up.
 
 # Configuration
 
