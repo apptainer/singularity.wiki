@@ -15,6 +15,15 @@ The configuration is [placed in shared memory](https://github.com/sylabs/singula
 
 The program determines whether [its setuid bit is set](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L906) by [examining the auxiliary vector looking for the AT_SECURE attribute](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L610). The kernel sets this attribute to a non-zero value to indicate that the program should be _treated securely_, and this usually means the setuid bit was set.
 
+# Configuration
+
+The configuration structure consists of:
+
+- capabilities: the set of permitted, effective, inheritable, bounding and ambient Linux capabilities
+- namespace: the network, mount, user, IPC, UTS, cgroup and PID namespace information
+- container
+- json: the entire configuration as a JSON object
+
 # Implementation
 
 ## Logging
