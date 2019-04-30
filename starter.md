@@ -17,7 +17,7 @@ The program determines whether [its setuid bit is set](https://github.com/sylabs
 
 > Why isn't getauxval used? It's been available since glibc 2.16.
 
-If the program is running as root or setuid, it tries to mount an overlay in order to get the kernel to load the overlay module.
+If the program is running as root or setuid, it tries to [mount an overlay](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L910) in order to get the kernel to load the overlay module.
 
 > Why not `modprobe overlay`? Probably to account to built-in module (comment should be added to the code).
 
