@@ -13,6 +13,8 @@ Two environment variables affect the program's behavior:
 
 # Flow
 
+## Set up
+
 The configuration is [placed in shared memory](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L901) so that the child processes can access it.
 
 The program determines whether [its setuid bit is set](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L906) by [examining the auxiliary vector looking for the AT_SECURE attribute](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L610). The kernel sets this attribute to a non-zero value to indicate that the program should be _treated securely_, and this usually means the setuid bit was set.
@@ -34,6 +36,8 @@ Each of stdin, stdout and stderr is [pointed to /dev/null _if they are closed_](
 The [list of open file descriptors is saved](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L942).
 
 [SIGCHLD is blocked](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L948).
+
+## Stage 1
 
 # Configuration
 
