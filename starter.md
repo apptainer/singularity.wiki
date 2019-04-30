@@ -33,6 +33,8 @@ Each of stdin, stdout and stderr is [pointed to /dev/null _if they are closed_](
 
 The [list of open file descriptors is saved](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L942).
 
+[SIGCHLD is blocked](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L948).
+
 # Configuration
 
 The configuration structure consists of:
