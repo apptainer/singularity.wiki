@@ -47,6 +47,12 @@ If the binary is setuid, [root privileges are restored](https://github.com/sylab
 
 ## Return to master
 
+The master thread [waits for stage 1 to be done](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L982).
+
+The master thread check the exit status of the stage 1 process. [If it's non-zero, it exits](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L986). If it got a signal, [it sends the same signal to itself](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L991).
+
+[If the container to be started is an instance](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L999), *TBD*.
+
 # Stage preparation
 
 Stage preparation is the same for all the stages, it only changes as a function of the current configuration.
