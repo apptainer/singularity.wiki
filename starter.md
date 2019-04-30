@@ -11,6 +11,8 @@ Two environment variables affect the program's behavior:
 - SINGULARITY_MESSAGELEVEL: the log level
 - PIPE_EXEC_FD: the file descriptor used to pass the configuration (in JSON format) to starter
 
+# Flow
+
 The configuration is [placed in shared memory](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L901) so that the child processes can access it.
 
 The program determines whether [its setuid bit is set](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L906) by [examining the auxiliary vector looking for the AT_SECURE attribute](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L610). The kernel sets this attribute to a non-zero value to indicate that the program should be _treated securely_, and this usually means the setuid bit was set.
@@ -20,6 +22,10 @@ The program determines whether [its setuid bit is set](https://github.com/sylabs
 If the program is running as root or setuid, it tries to [mount an overlay](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L910) in order to get the kernel to load the overlay module.
 
 > Why not `modprobe overlay`? Probably to account to built-in module (comment should be added to the code).
+
+[Privileges are dropped temporarily](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L921).
+
+[Environment is cleared](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L927).
 
 # Configuration
 
