@@ -51,7 +51,15 @@ The master thread [waits for stage 1 to be done](https://github.com/sylabs/singu
 
 The master thread check the exit status of the stage 1 process. [If it's non-zero, it exits](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L986). If it got a signal, [it sends the same signal to itself](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L991).
 
-[If the container to be started is an instance](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L999), *TBD*.
+[If the container to be started is an instance](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L999):
+- [fork](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1001)
+- Child:
+    - Set itself as session leader
+    - Set process mask to 0
+- Parent (master):
+    - Set signal handler for [SIGUSR1](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1027) (exit with status 0) and [SIGUSR2](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1024) (exit with status 1)
+    - [Wait for child](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1033)
+    - [Exit with same status as child](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1036)
 
 # Stage preparation
 
