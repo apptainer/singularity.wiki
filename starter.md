@@ -99,11 +99,18 @@ If the process is running suid, [the filesystem ID is reset to the real ID of th
 
 [Rendezvous with master on user namespace mappings](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1085) and [apply user namespace mappings](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1088).
 
+[Close one end of the master socket pair](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1091).
+
+
 ## Master
 
 [If a new PID namespace is requested and a new mount namespace is requested](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1143), [a new PID namespace is created](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1144).
 
-If a new user namespace is requested, [set up the new user namespace mappings for the stage 2 process](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1150). [It rendezvous with the stage 2 process](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1152). 
+If a new user namespace is requested, [set up the new user namespace mappings for the stage 2 process](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1150). [It rendezvous with the stage 2 process](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1152).
+
+[Terminal control is passed to stage 2 process](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1156).
+
+[Close one end of the master socket pair](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1162).
 
 # Stage preparation
 
