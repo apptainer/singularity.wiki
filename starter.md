@@ -93,6 +93,16 @@ If the process is running suid, [the filesystem ID is reset to the real ID of th
 
 [Stage 2 is started](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1077).
 
+[Set up process to be killed if parent dies](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1081).
+
+[Rendezvous with master on user namespace mappings](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1085) and [apply user namespace mappings](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1088).
+
+## Master
+
+[If a new PID namespace is requested and a new mount namespace is requested](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1143), [a new PID namespace is created](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1144).
+
+If a new user namespace is requested, [set up the new user namespace mappings for the stage 2 process](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1150). [It rendezvous with the stage 2 process](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1152). 
+
 # Stage preparation
 
 Stage preparation is the same for all the stages, it only changes as a function of the current configuration.
