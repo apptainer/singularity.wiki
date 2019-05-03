@@ -85,6 +85,8 @@ If a join mount is *not* requested, [the RPC socket pair is set up](https://gith
 
 If the process is running suid, [the filesystem ID is reset to the real ID of the calling process](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1067).
 
+[A pipe is created for synchronization](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1071).
+
 # Stage preparation
 
 Stage preparation is the same for all the stages, it only changes as a function of the current configuration.
