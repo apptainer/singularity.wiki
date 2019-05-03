@@ -87,6 +87,12 @@ If the process is running suid, [the filesystem ID is reset to the real ID of th
 
 [A pipe is created for synchronization](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1071).
 
+[PID namespace is set up](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1075). This adds CLONE_NEWPID to fork flags if a new PID namespace is requested.
+
+## Stage 2
+
+[Stage 2 is started](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1077).
+
 # Stage preparation
 
 Stage preparation is the same for all the stages, it only changes as a function of the current configuration.
