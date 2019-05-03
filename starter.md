@@ -72,8 +72,8 @@ The master thread check the exit status of the stage 1 process. [If it's non-zer
 > Why?
 
 [User namespace is initialized](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1047). This elevates privileges if any of these conditions are true:
-- A user namespace is *not* specified *and* a new user namespace is *not* requested
-- A user namespace is *not* specified, a new user namespace *is* requested, and a shared mount is *not* requested
+- [A user namespace is *not* specified *and* a new user namespace is *not* requested](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L449)
+- [A user namespace is *not* specified, a new user namespace *is* requested, and a shared mount is *not* requested](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L471)
 
 # Stage preparation
 
