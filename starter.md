@@ -81,6 +81,8 @@ In the same step, if a new user namespace *is* requested, a user namespace is *n
 
 If fork flags is _exactly_ CLONE_NEWUSER, [a file descriptor for event notification is set up](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1052).
 
+If a join mount is *not* requested, [the RPC socket pair is set up](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1060).
+
 # Stage preparation
 
 Stage preparation is the same for all the stages, it only changes as a function of the current configuration.
