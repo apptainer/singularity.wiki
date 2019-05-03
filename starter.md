@@ -101,6 +101,18 @@ If the process is running suid, [the filesystem ID is reset to the real ID of th
 
 [Close one end of the master socket pair](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1091).
 
+[Initialize network namespace](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1093).
+
+[Initialize hostname (UTS) namespace](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1095).
+
+[Initialize IPC namespace](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1095).
+
+[Initialize cgroup namespace](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1099).
+
+[Initialize mount namespace](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1101).
+
+[Rendezvous with master process on sync pipe](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1105).
+
 
 ## Master
 
@@ -111,6 +123,8 @@ If a new user namespace is requested, [set up the new user namespace mappings fo
 [Terminal control is passed to stage 2 process](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1156).
 
 [Close one end of the master socket pair](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1162).
+
+[Rendezvous with stage 2 process on sync pipe](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1167).
 
 # Stage preparation
 
