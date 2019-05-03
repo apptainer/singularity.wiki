@@ -75,6 +75,8 @@ The master thread check the exit status of the stage 1 process. [If it's non-zer
 - [A user namespace is *not* specified *and* a new user namespace is *not* requested](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L449)
 - [A user namespace is *not* specified, a new user namespace *is* requested, and a shared mount is *not* requested](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L471)
 
+_Note that from here on the process *might* be operating with elevated privileges (see above)._
+
 In the same step, if a new user namespace *is* requested, a user namespace is *not* specified and shared mount is *not* requested, [then CLONE_NEWUSER is added to fork flags](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L470).
 
 [Mount propagation is set up](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L1049).
