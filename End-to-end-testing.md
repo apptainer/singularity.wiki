@@ -2,13 +2,25 @@
 
 End-to-end tests and support code is found in the [e2e directory](https://github.com/sylabs/singularity/tree/master/e2e).
 
+# Best Practices for creating tests
+
+- Verbose struct declarations for test cases
+
+Example
+```
+        {
+                desc:            "signed image known signature require authenticated",
+                srcURI:          "library://alpine:3.8",
+                unauthenticated: false,
+                expectSuccess:   true,
+        }
+```
+
 # Running end-to-end tests
 
-# Implementing end-to-end tests
+# Common patterns that could be refactored into libraries
 
-## Common patterns
-
-- TBD: Temporary file/directory creation and clean up?
+- Temporary file/directory creation and clean up.
 
 - Running commands with `exec.Command` (suggest using `internal/pkg/test/cmd.go` and adding to that)
 
