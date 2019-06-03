@@ -37,7 +37,7 @@ The [list of open file descriptors is saved](https://github.com/sylabs/singulari
 
 [SIGCHLD is blocked](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L948).
 
-[Stage 1 thread is launched](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L961) sharing open files and filesystem with the main thread _both ways_. This is achieved by passing `CLONE_FILES` to the `clone` call, causing _both processes_ to share the _same file descriptor table_.
+[Stage 1 thread is launched](https://github.com/sylabs/singularity/blob/2ce7d31827b0d3fe2f7d68e627d3ce4d9e234775/cmd/starter/c/starter.c#L961) sharing open files and filesystem with the main thread _both ways_. This is achieved by passing `CLONE_FILES` to the `clone` call, causing _both processes_ to share the _same file descriptor table_. `CLONE_FS` is also passed to `clone`, causing both processes to the the same filesystem information, including root of the filesystem, current working directory and umask.
 
 ## Stage 1
 
