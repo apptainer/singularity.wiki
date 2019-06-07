@@ -2,7 +2,11 @@
 
 End-to-end tests and support code is found in the [e2e directory](https://github.com/sylabs/singularity/tree/master/e2e).
 
-# Best Practices for creating tests
+# Good Practices for creating tests
+
+- Use our helper libraries for executing commands instead of the standard library
+
+Package: `github.com/sylabs/singularity/internal/pkg/test/exec`
 
 - Verbose struct declarations for test cases
 
@@ -21,8 +25,6 @@ Example
 # Common patterns that could be refactored into libraries
 
 - Temporary file/directory creation and clean up.
-
-- Running commands with `exec.Command` (suggest using `internal/pkg/test/cmd.go` and adding to that)
 
 ## Environment set up
 
