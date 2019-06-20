@@ -4,11 +4,11 @@ End-to-end tests and support code is found in the [e2e directory](https://github
 
 # Good Practices for creating tests
 
-- Use our helper libraries for executing commands instead of the standard library
+## Use our helper libraries for executing commands instead of the standard library
 
 Package: `github.com/sylabs/singularity/internal/pkg/test/exec`
 
-- Verbose struct declarations for test cases
+## Verbose struct declarations for test cases
 
 Example
 ```
@@ -19,6 +19,45 @@ Example
                 expectSuccess:   true,
         }
 ```
+
+## Check all cases
+
+Consider a test that runs a command and you want to verify that things work when they should work and that they fail when they should fail. You can include a field in a struct that indicates the expected result:
+
+```
+    type testcase struct {
+        expectSuccess bool
+        // ...
+    }
+```
+
+and then in the test code, you could have something like:
+
+```
+    result := cmd.Run(t)
+
+    if tc.expectSuccess && result.ExitCode != 0 {
+        // expect success, but command failed
+    }
+
+    if !tc.expectSuccess && result.ExitCode == 0 {
+        // expect failure, but command succeeded
+    }
+```
+
+this looks fine, but it's missing two cases:
+
+```
+    if tc.expectSuccess && result.ExitCode == 0 {
+        // expect success, command succeeded
+    }
+
+    if !tc.expectSuccess && result.ExitCode != 0 {
+        // expect failure, command failed
+    }
+```
+
+The reason why you want to consider the other two cases is because it makes the test easier to read, and it makes it explicit that there are additional checks that are performed _only_ in specific cases, for example, if the command succeeded, you might want to check the output or if the command failed, you might want to check for temporary files.
 
 # Running end-to-end tests
 
