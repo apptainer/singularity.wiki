@@ -59,6 +59,24 @@ this looks fine, but it's missing two cases:
 
 The reason why you want to consider the other two cases is because it makes the test easier to read, and it makes it explicit that there are additional checks that are performed _only_ in specific cases, for example, if the command succeeded, you might want to check the output or if the command failed, you might want to check for temporary files.
 
+Note that this is simpler to write in this form:
+
+```
+    switch {
+    case tc.expectSuccess && result.ExitCode == 0:
+        // expect success, command succeeded
+
+    case !tc.expectSuccess && result.ExitCode != 0:
+        // expect failure, command failed
+
+    case tc.expectSuccess && result.ExitCode != 0:
+        // expect success, command failed
+
+    case !tc.expectSuccess && result.ExitCode == 0:
+        // expect failure, command succeeded
+    }
+```
+
 # Running end-to-end tests
 
 # Common patterns that could be refactored into libraries
